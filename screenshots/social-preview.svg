@@ -1,0 +1,63 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fbfaf6"/>
+      <stop offset="1" stop-color="#eee9dd"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="170" y1="140" x2="1135" y2="602" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f7f4ec"/>
+    </linearGradient>
+    <filter id="shadow" x="118" y="90" width="1054" height="570" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="24" stdDeviation="36" flood-color="#5e4937" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <circle cx="1100" cy="112" r="155" fill="#d97852" opacity="0.12"/>
+  <circle cx="166" cy="618" r="205" fill="#586f7c" opacity="0.10"/>
+
+  <g filter="url(#shadow)">
+    <rect x="156" y="118" width="968" height="486" rx="22" fill="url(#panel)" stroke="#ddd8cc"/>
+    <rect x="156" y="118" width="968" height="64" rx="22" fill="#fffdf8"/>
+    <path d="M156 182H1124" stroke="#e5e0d5"/>
+    <circle cx="194" cy="150" r="7" fill="#d96b55"/>
+    <circle cx="218" cy="150" r="7" fill="#d8ad55"/>
+    <circle cx="242" cy="150" r="7" fill="#6fa46e"/>
+    <text x="284" y="156" fill="#37322d" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="18" font-weight="700">claude-code-browser</text>
+    <text x="902" y="154" fill="#8a8174" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14">root: ~/code</text>
+
+    <g transform="translate(202 224)">
+      <text x="0" y="0" fill="#252321" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="42" font-weight="800">Your local repo launcher</text>
+      <text x="0" y="48" fill="#6b6257" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="21">Browse projects and read workspace docs.</text>
+      <text x="0" y="82" fill="#6b6257" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="21">Open Claude Code in one click.</text>
+      <rect x="0" y="126" width="194" height="44" rx="9" fill="#b85c38"/>
+      <text x="23" y="154" fill="white" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="17" font-weight="700">python3 server.py</text>
+      <rect x="210" y="126" width="150" height="44" rx="9" fill="#ffffff" stroke="#d8d2c4"/>
+      <text x="247" y="154" fill="#3d3832" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="17" font-weight="700">zero deps</text>
+    </g>
+
+    <g transform="translate(692 242)">
+      <rect width="184" height="132" rx="12" fill="#fff" stroke="#ddd8cc"/>
+      <text x="18" y="34" fill="#252321" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="17" font-weight="800">api-server</text>
+      <text x="18" y="62" fill="#81786c" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">README.md</text>
+      <text x="18" y="84" fill="#81786c" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">CLAUDE.md</text>
+      <rect x="18" y="100" width="68" height="24" rx="5" fill="#fbfaf6" stroke="#ddd8cc"/>
+      <text x="31" y="117" fill="#252321" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12">Claude</text>
+
+      <rect x="206" y="-18" width="184" height="132" rx="12" fill="#fff" stroke="#ddd8cc"/>
+      <text x="224" y="16" fill="#252321" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="17" font-weight="800">web-app</text>
+      <text x="224" y="44" fill="#81786c" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">README.md</text>
+      <text x="224" y="66" fill="#81786c" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">AGENTS.md</text>
+      <rect x="224" y="82" width="68" height="24" rx="5" fill="#fbfaf6" stroke="#ddd8cc"/>
+      <text x="237" y="99" fill="#252321" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12">Claude</text>
+
+      <rect x="92" y="144" width="184" height="132" rx="12" fill="#fff" stroke="#ddd8cc"/>
+      <text x="110" y="178" fill="#252321" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="17" font-weight="800">mobile-app</text>
+      <text x="110" y="206" fill="#81786c" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">README.md</text>
+      <text x="110" y="228" fill="#81786c" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">ROADMAP.md</text>
+      <rect x="110" y="244" width="68" height="24" rx="5" fill="#fbfaf6" stroke="#ddd8cc"/>
+      <text x="123" y="261" fill="#252321" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif" font-size="12">Claude</text>
+    </g>
+  </g>
+</svg>

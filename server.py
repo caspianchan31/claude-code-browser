@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import mimetypes
 import os
 import platform
 import shutil
@@ -107,6 +108,30 @@ def safe_md_path(project: str, filename: str) -> Path | None:
     if base is None:
         return None
     candidate = (base / filename).resolve()
+    try:
+        candidate.relative_to(base.resolve())
+    except ValueError:
+        return None
+    if not candidate.is_file():
+        return None
+    return candidate
+
+
+def safe_asset_path(project: str, relpath: str) -> Path | None:
+    """Resolve project + relative asset path for Markdown images, or None if rejected."""
+    if not relpath or "\\" in relpath:
+        return None
+    parsed = urllib.parse.urlparse(relpath)
+    if parsed.scheme or parsed.netloc or parsed.path.startswith("/"):
+        return None
+    parts = Path(parsed.path).parts
+    if not parts or any(part in ("", ".", "..") or part.startswith(".") for part in parts):
+        return None
+    targets = allowed_targets()
+    base = targets.get(project)
+    if base is None:
+        return None
+    candidate = (base / parsed.path).resolve()
     try:
         candidate.relative_to(base.resolve())
     except ValueError:
@@ -345,6 +370,7 @@ PAGE_DOCS = """<!doctype html>
     overflow-x: auto; }
   .content pre code { background: transparent; padding: 0; }
   .content a { color: var(--accent); }
+  .content img { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
   .content blockquote { border-left: 3px solid var(--line); margin: 12px 0; padding: 4px 14px; color: var(--muted); }
   .content table { border-collapse: collapse; }
   .content th, .content td { border: 1px solid var(--line); padding: 6px 12px; }
@@ -425,6 +451,12 @@ async function loadContent() {
     const text = await r.text();
     const html = DOMPurify.sanitize(marked.parse(text));
     contentEl.innerHTML = html;
+    contentEl.querySelectorAll('img').forEach(img => {
+      const src = img.getAttribute('src') || '';
+      if (new RegExp('^(https?:|data:|blob:|/|#)', 'i').test(src)) return;
+      img.src = '/api/asset?project=' + encodeURIComponent(activeProject)
+              + '&path=' + encodeURIComponent(src);
+    });
     contentEl.querySelectorAll('pre code').forEach(b => hljs.highlightElement(b));
   } catch (e) {
     contentEl.innerHTML = '<div class="empty">Failed to load: ' + e.message + '</div>';
@@ -519,6 +551,24 @@ class Handler(BaseHTTPRequestHandler):
             except OSError as e:
                 return self._send_json({"ok": False, "error": str(e)}, HTTPStatus.INTERNAL_SERVER_ERROR)
             return self._send_text(text, "text/markdown; charset=utf-8")
+
+        if path == "/api/asset":
+            project = (qs.get("project") or [""])[0]
+            relpath = (qs.get("path") or [""])[0]
+            target = safe_asset_path(project, relpath)
+            if target is None:
+                return self._send_json({"ok": False, "error": "not allowed"}, HTTPStatus.FORBIDDEN)
+            try:
+                body = target.read_bytes()
+            except OSError as e:
+                return self._send_json({"ok": False, "error": str(e)}, HTTPStatus.INTERNAL_SERVER_ERROR)
+            ctype = mimetypes.guess_type(str(target))[0] or "application/octet-stream"
+            self.send_response(HTTPStatus.OK)
+            self.send_header("content-type", ctype)
+            self.send_header("content-length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
 
         return self._send_json({"ok": False, "error": "not found"}, HTTPStatus.NOT_FOUND)
 
