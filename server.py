@@ -297,7 +297,8 @@ PAGE_DOCS = """<!doctype html>
 <meta charset="utf-8">
 <title>docs · claude-code-browser</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
+<link rel="stylesheet" media="(prefers-color-scheme: light)" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
+<link rel="stylesheet" media="(prefers-color-scheme: dark)" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
 <style>
   :root {
     --bg: #fafaf7; --fg: #1f1f1f; --muted: #777; --line: #e5e3dc;
