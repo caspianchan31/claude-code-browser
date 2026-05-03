@@ -434,8 +434,9 @@ renderSidebar();
 const initial = decodeURIComponent((location.hash || '').slice(1));
 if (initial && data.find(p => p.name === initial)) {
   selectProject(initial);
-} else if (data.length) {
-  selectProject(data[0].name);
+} else {
+  const first = data.find(p => p.md && p.md.length) || data[0];
+  if (first) selectProject(first.name);
 }
 </script>
 </body>
